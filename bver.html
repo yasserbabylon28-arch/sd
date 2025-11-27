@@ -4,7 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AfLS - Alternative für Los Santos | Die Modernisierungskraft</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --primary: #1a237e;
+            --primary-light: #534bae;
+            --primary-dark: #000051;
+            --secondary: #d32f2f;
+            --accent: #1976d2;
+            --light: #f5f7fa;
+            --dark: #2c3e50;
+            --gray: #6c757d;
+            --success: #28a745;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,34 +28,42 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f9fa;
-            color: #2c3e50;
-            line-height: 1.6;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
         }
 
         /* Header mit modernem Design */
         .header {
-            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 50%, #1976d2 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
             padding: 0;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
             position: sticky;
             top: 0;
             z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            padding: 5px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
         }
 
         .top-bar {
             background: rgba(0,0,0,0.2);
             padding: 10px 0;
             text-align: center;
-            font-size: 13px;
+            font-size: 14px;
             letter-spacing: 1px;
+            font-weight: 500;
         }
 
         .header-content {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 25px 30px;
+            padding: 20px 30px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -54,25 +77,30 @@
         }
 
         .logo {
-            width: 90px;
-            height: 90px;
+            width: 80px;
+            height: 80px;
             background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
             border-radius: 50%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 900;
-            color: #1a237e;
+            color: var(--primary);
             border: 4px solid rgba(255,255,255,0.3);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: rotate(5deg) scale(1.05);
         }
 
         .logo .stripes {
             width: 100%;
             height: 3px;
-            background: #d32f2f;
+            background: var(--secondary);
             margin: 2px 0;
         }
 
@@ -101,6 +129,7 @@
             border-radius: 50px;
             padding: 8px 15px;
             margin-top: 15px;
+            transition: var(--transition);
         }
 
         nav ul {
@@ -117,9 +146,26 @@
             padding: 12px 24px;
             display: block;
             border-radius: 30px;
-            transition: all 0.3s ease;
+            transition: var(--transition);
             font-weight: 500;
             font-size: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        nav ul li a:hover::before {
+            left: 100%;
         }
 
         nav ul li a:hover,
@@ -129,11 +175,11 @@
             box-shadow: 0 4px 8px rgba(0,0,0,0.2);
         }
 
-        /* Hero Section im Union-Style */
+        /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #42a5f5 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
             color: white;
-            padding: 100px 20px;
+            padding: 120px 20px;
             text-align: center;
             position: relative;
             overflow: hidden;
@@ -182,6 +228,12 @@
             font-weight: 600;
             backdrop-filter: blur(10px);
             border: 2px solid rgba(255,255,255,0.3);
+            transition: var(--transition);
+        }
+
+        .hero-badge:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
         }
 
         .container {
@@ -192,12 +244,18 @@
 
         /* Moderne Info-Cards */
         .info-banner {
-            background: linear-gradient(135deg, #1565c0 0%, #1976d2 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: white;
             border-radius: 20px;
             padding: 40px;
             margin-bottom: 40px;
-            box-shadow: 0 8px 25px rgba(21, 101, 192, 0.3);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .info-banner:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(21, 101, 192, 0.3);
         }
 
         .info-banner h2 {
@@ -219,7 +277,7 @@
             padding: 30px;
             border-radius: 15px;
             border: 2px solid rgba(255,255,255,0.2);
-            transition: all 0.3s ease;
+            transition: var(--transition);
         }
 
         .info-card:hover {
@@ -249,7 +307,13 @@
             border-radius: 20px;
             padding: 40px;
             margin-bottom: 40px;
-            box-shadow: 0 8px 25px rgba(255, 111, 0, 0.3);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .ooc-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 111, 0, 0.3);
         }
 
         .ooc-section h3 {
@@ -258,27 +322,32 @@
             text-align: center;
         }
 
-        /* Content Sections im DGLS-Style */
+        /* Content Sections */
         .content-section {
             background: white;
             border-radius: 20px;
             padding: 50px;
             margin-bottom: 40px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            border-left: 6px solid #1976d2;
+            box-shadow: var(--shadow);
+            border-left: 6px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .content-section:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
         }
 
         .content-section h2 {
-            color: #1a237e;
+            color: var(--primary);
             font-size: 38px;
             margin-bottom: 30px;
-            border-bottom: 4px solid #1976d2;
+            border-bottom: 4px solid var(--accent);
             padding-bottom: 15px;
             font-weight: 700;
         }
 
         .content-section h3 {
-            color: #0d47a1;
+            color: var(--primary-light);
             font-size: 26px;
             margin-top: 35px;
             margin-bottom: 20px;
@@ -294,7 +363,7 @@
         }
 
         .content-section strong {
-            color: #0d47a1;
+            color: var(--primary-light);
             font-weight: 600;
         }
 
@@ -311,27 +380,49 @@
             padding: 35px;
             border-radius: 15px;
             text-align: center;
-            transition: all 0.3s ease;
+            transition: var(--transition);
             border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .value-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
         }
 
         .value-card:hover {
             transform: translateY(-8px) scale(1.02);
             box-shadow: 0 12px 30px rgba(13, 71, 161, 0.3);
-            border-color: #1976d2;
+            border-color: var(--accent);
         }
 
         .value-card .icon {
             font-size: 56px;
             margin-bottom: 20px;
             display: block;
+            position: relative;
+            z-index: 1;
         }
 
         .value-card h3 {
-            color: #1a237e;
+            color: var(--primary);
             margin-top: 0;
             margin-bottom: 18px;
             font-size: 22px;
+            position: relative;
+            z-index: 1;
         }
 
         .value-card p {
@@ -339,6 +430,8 @@
             margin-bottom: 0;
             font-size: 16px;
             color: #455a64;
+            position: relative;
+            z-index: 1;
         }
 
         /* Rangsystem */
@@ -354,10 +447,21 @@
             margin-bottom: 10px;
             background: white;
             border-radius: 10px;
-            border-left: 5px solid #1976d2;
+            border-left: 5px solid var(--accent);
             font-size: 17px;
-            transition: all 0.3s ease;
+            transition: var(--transition);
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+        }
+
+        .rank-item::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin-right: 15px;
         }
 
         .rank-item:hover {
@@ -372,6 +476,10 @@
             font-size: 18px;
         }
 
+        .rank-item.top::before {
+            background: #ff6f00;
+        }
+
         /* Ideologie Box */
         .ideology-box {
             background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
@@ -379,25 +487,37 @@
             border-radius: 15px;
             margin-top: 30px;
             border: 3px solid #5c6bc0;
+            transition: var(--transition);
+        }
+
+        .ideology-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(92, 107, 192, 0.3);
         }
 
         .slogan {
             text-align: center;
             font-size: 28px;
             font-weight: 700;
-            color: #1a237e;
+            color: var(--primary);
             margin-top: 40px;
             padding: 25px;
             background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
             border-radius: 15px;
-            border: 3px solid #1976d2;
+            border: 3px solid var(--accent);
             text-transform: uppercase;
             letter-spacing: 2px;
+            transition: var(--transition);
+        }
+
+        .slogan:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(25, 118, 210, 0.3);
         }
 
         /* Footer */
         .footer {
-            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
             text-align: center;
             padding: 40px 20px;
@@ -410,8 +530,118 @@
             font-size: 16px;
         }
 
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: var(--transition);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
         /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .hero p {
+                font-size: 22px;
+            }
+            
+            .content-section {
+                padding: 40px 30px;
+            }
+        }
+
         @media (max-width: 768px) {
+            .hero {
+                padding: 80px 20px;
+            }
+            
             .hero h1 {
                 font-size: 36px;
             }
@@ -440,13 +670,53 @@
             .site-title {
                 font-size: 24px;
             }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .content-section h2 {
+                font-size: 28px;
+            }
+            
+            .content-section h3 {
+                font-size: 22px;
+            }
+            
+            .info-banner, .ooc-section {
+                padding: 30px 20px;
+            }
         }
     </style>
 </head>
 <body>
-    <header class="header">
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <header class="header" id="header">
         <div class="top-bar">
-            ★ ALTERNATIVE FÜR LOS SANTOS ★ DIE MODRRNISIERUNGSKRAFT FÜR UNSERE STADT ★
+            ★ ALTERNATIVE FÜR LOS SANTOS ★ DIE MODERNISIERUNGSKRAFT FÜR UNSERE STADT ★
         </div>
         <div class="header-content">
             <div class="logo-section">
@@ -484,30 +754,30 @@
     <div class="container">
         <!-- IC Informationen -->
         <div class="info-banner">
-            <h2>📋 Bewerbungsinformationen (IC)</h2>
+            <h2><i class="fas fa-id-card"></i> Bewerbungsinformationen (IC)</h2>
             <div class="info-grid">
                 <div class="info-card">
-                    <h4>👤 Name</h4>
+                    <h4><i class="fas fa-user"></i> Name</h4>
                     <p>Vincenzo Young</p>
                 </div>
                 <div class="info-card">
-                    <h4>🆔 Staatsbürger-ID</h4>
+                    <h4><i class="fas fa-id-badge"></i> Staatsbürger-ID</h4>
                     <p>160115</p>
                 </div>
                 <div class="info-card">
-                    <h4>📄 Visum</h4>
+                    <h4><i class="fas fa-file-alt"></i> Visum</h4>
                     <p>43</p>
                 </div>
                 <div class="info-card">
-                    <h4>🏛️ Partei</h4>
+                    <h4><i class="fas fa-landmark"></i> Partei</h4>
                     <p>AfLS</p>
                 </div>
                 <div class="info-card">
-                    <h4>👔 Position</h4>
+                    <h4><i class="fas fa-briefcase"></i> Position</h4>
                     <p>Gouverneur</p>
                 </div>
                 <div class="info-card">
-                    <h4>🤝 Vize-Gouverneur</h4>
+                    <h4><i class="fas fa-user-friends"></i> Vize-Gouverneur</h4>
                     <p>Marvin Benko</p>
                 </div>
             </div>
@@ -515,7 +785,7 @@
 
         <!-- OOC Informationen -->
         <div class="ooc-section">
-            <h3>🎮 OOC Informationen</h3>
+            <h3><i class="fas fa-gamepad"></i> OOC Informationen</h3>
             <div class="info-grid">
                 <div class="info-card">
                     <h4>Spielername (OOC)</h4>
@@ -530,7 +800,7 @@
 
         <!-- Vorstellung -->
         <div class="content-section" id="vorstellung">
-            <h2>Vorstellung - Vincenzo Young</h2>
+            <h2><i class="fas fa-user-tie"></i> Vorstellung - Vincenzo Young</h2>
             <p>
                 Sehr geehrte Mitbürgerinnen und Mitbürger von Los Santos,
             </p>
@@ -556,7 +826,7 @@
 
         <!-- Parteiprogramm -->
         <div class="content-section" id="programm">
-            <h2>Parteiprogramm - Dafür stehen wir</h2>
+            <h2><i class="fas fa-file-contract"></i> Parteiprogramm - Dafür stehen wir</h2>
             
             <div class="values-grid">
                 <div class="value-card">
@@ -617,7 +887,7 @@
 
         <!-- Konzept -->
         <div class="content-section" id="konzept">
-            <h2>Unser Konzept - Die Modernisierungskraft</h2>
+            <h2><i class="fas fa-lightbulb"></i> Unser Konzept - Die Modernisierungskraft</h2>
             <p>
                 Die AfLS versteht sich als <strong>Reformkraft</strong> für Los Santos. Wir sind nicht angetreten, um den Status quo zu verwalten, sondern um echte Veränderungen herbeizuführen. Unser Konzept basiert auf drei tragenden Säulen:
             </p>
@@ -660,7 +930,7 @@
 
         <!-- Rangsystem -->
         <div class="content-section" id="rangsystem">
-            <h2>Rangsystem der AfLS-Regierung</h2>
+            <h2><i class="fas fa-sitemap"></i> Rangsystem der AfLS-Regierung</h2>
             <p>
                 Klare Strukturen, klare Verantwortlichkeiten – die AfLS-Regierung setzt auf eine effiziente Hierarchie, die schnelle Entscheidungen ermöglicht und Zuständigkeiten eindeutig regelt.
             </p>
@@ -701,7 +971,7 @@
 
         <!-- Ideologie -->
         <div class="content-section" id="ideologie">
-            <h2>Unsere Ideologie</h2>
+            <h2><i class="fas fa-brain"></i> Unsere Ideologie</h2>
             
             <p>
                 Die AfLS – Alternative für Los Santos – steht für eine <strong>progressive, reformorientierte und bürgernahe</strong> Politik, die Los Santos nachhaltig verändern will. Wir kombinieren konservative Werte wie Sicherheit und Ordnung mit modernen, innovativen Ansätzen in Wirtschaft und Verwaltung.
@@ -750,6 +1020,14 @@
         <p style="font-size: 18px;">
             Die Modernisierungskraft für unsere Stadt
         </p>
+        
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        
         <p style="margin-top: 20px; opacity: 0.9;">
             Kontakt: Vincenzo Young | ID: 160115 | Visum: 43
         </p>
@@ -759,6 +1037,14 @@
     </footer>
 
     <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            const loading = document.getElementById('loading');
+            setTimeout(() => {
+                loading.classList.add('hide');
+            }, 1000);
+        });
+
         // Smooth Scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -796,6 +1082,30 @@
                     link.classList.add('active');
                 }
             });
+
+            // Header scroll effect
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // Back to top functionality
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         });
 
         // Parallax Effect für Hero
@@ -803,6 +1113,30 @@
             const hero = document.querySelector('.hero');
             const scrolled = window.pageYOffset;
             hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.content-section, .info-banner, .ooc-section, .value-card').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
         });
     </script>
 </body>
